@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Heart Animation</title>
+    <style>
+        /* Center everything and set a dark background */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #050505;
+            overflow: hidden;
+        }
+
+        /* Container for the heart to handle positioning */
+        .heart-container {
+            position: relative;
+            width: 100px;
+            height: 90px;
+            animation: pulse 1.2s infinite ease-in-out;
+        }
+
+        /* Creating the heart shape using pseudo-elements */
+        .heart-container::before,
+        .heart-container::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 50px;
+            height: 80px;
+            /* Neon pink background and heavy box-shadow for the glow effect */
+            background: #ff2d55;
+            border-radius: 50px 50px 0 0;
+            box-shadow: 0 0 20px #ff2d55,
+                        0 0 40px #ff2d55,
+                        0 0 60px #ff2d55,
+                        0 0 80px #ff2d55;
+        }
+
+        /* Position the left side of the heart */
+        .heart-container::before {
+            left: 50px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        /* Position the right side of the heart */
+        .heart-container::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        /* Pulsing animation that scales the heart and intensifies the glow */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 5px #ff2d55);
+            }
+            50% {
+                transform: scale(1.15);
+                /* Intensifies the neon brightness at the peak of the pulse */
+                filter: drop-shadow(0 0 25px #ff2d55) hue-rotate(10deg);
+            }
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 5px #ff2d55);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-container"></div>
+
+</body>
+</html>
